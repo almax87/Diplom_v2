@@ -23,6 +23,14 @@ int main() {
             return 1;
         }
 
+        // Проверяем готовность базы данных
+        if (!db.is_ready()) {
+            std::cerr << "Database is not ready. Please check if tables exist." << std::endl;
+            return 1;
+        }
+
+        std::cout << "Database is ready. Starting spider..." << std::endl;
+
         Spider spider(db, config);
         spider.start();
 
@@ -30,6 +38,7 @@ int main() {
         std::cin.get();
 
         spider.stop();
+        std::cout << "Spider stopped." << std::endl;
 
     }
     catch (const std::exception& e) {
